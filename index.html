@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment Insights</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      background: url('http://pic.yupoo.com/zxc114335/69a09c14/2297a9a9.jpg') no-repeat center center;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 90%;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    #counter {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #00ffae;
+    }
+
+    .highlight {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 25px;
+      color: #ffd700;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background: #25D366;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1ebe5b;
+    }
+
+    .small {
+      font-size: 0.9rem;
+      color: #fff;
+      opacity: 0.9;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="container">
+    <h1>Exclusive Investment Analysis</h1>
+    <p>
+      Get real-time insights, strategies, and expert opinions to make smarter financial decisions.<br>
+      Join our private WhatsApp group and never miss an opportunity.
+    </p >
+
+    <div id="counter">Loading...</div>
+
+    <div class="highlight">
+      Helped over 100,000 investors in India with their investment needs
+    </div>
+
+    <a id="joinButton" class="btn">Join Group to Learn More</a >
+
+    <!-- 备用提示 -->
+    <div id="manualArea" style="display:none;">
+      <div class="small">If it doesn’t open WhatsApp automatically, click below:</div>
+      <a id="manualLink" class="btn" style="margin-top:8px;">Open WhatsApp Group</a >
+    </div>
+  </div>
+
+  <script>
+    // WhatsApp 群组代码（替换成你自己的）
+    var groupCode = "HMcO8IiKNooFI8Zh4mfNoW"; 
+
+    // 模拟人数增长
+    var peopleCount = 56;
+    var counterElement = document.getElementById("counter");
+    function updateCounter() {
+      peopleCount += Math.floor(Math.random() * 3);
+      counterElement.innerHTML = peopleCount + " people are joining right now!";
+    }
+    setInterval(updateCounter, 2000);
+    updateCounter();
+
+    // 点击按钮时直接调用 deeplink
+    document.getElementById("joinButton").addEventListener("click", function(e) {
+      e.preventDefault();
+      var newLink = "whatsapp://chat?code=" + groupCode + "&t=" + Date.now();
+
+      // 更新备用按钮
+      document.getElementById("manualLink").href = newLink;
+      document.getElementById("manualArea").style.display = "block";
+
+      // 跳转
+      window.location.href = newLink;
+    });
+  </script>
+</body>
+</html>
